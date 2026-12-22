@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>High-yield biochemistry: reading notes</title>
+<style>
+:root {
+  --bg: #f4efe6;
+  --paper: #fffdf8;
+  --ink: #1d1a16;
+  --muted: #5e584e;
+  --line: #ddd4c4;
+  --accent: #8a3b12;
+  --accent-soft: #f3e0d2;
+  --mark: #f3d27a;
+  --good: #1d6b38;
+  --good-bg: #dcefdc;
+  --bad: #9b2c2c;
+  --bad-bg: #f6d9d6;
+  --shadow: 0 10px 30px rgba(50, 36, 18, .08);
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 84px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 20px/1.55 Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+}
+button, select { font: inherit; }
+a { color: var(--accent); }
+.top {
+  position: sticky; top: 0; z-index: 20;
+  background: rgba(244, 239, 230, .94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.top-in {
+  max-width: 980px; margin: 0 auto;
+  display: flex; gap: 10px; align-items: center;
+  padding: 12px 18px;
+}
+.top h1 {
+  margin: 0; font: 700 18px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  flex: 1; min-width: 0;
+}
+.top select, .top a.btn, .quiz button, .lightbox button {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.top select {
+  max-width: min(52vw, 360px);
+  height: 42px; border-radius: 10px; border: 1px solid var(--line);
+  background: var(--paper); padding: 0 10px; color: var(--ink);
+}
+.top a.btn {
+  height: 42px; display: inline-flex; align-items: center;
+  padding: 0 12px; border-radius: 10px; border: 1px solid var(--line);
+  background: var(--paper); text-decoration: none; color: var(--ink); white-space: nowrap;
+  font-size: 15px; font-weight: 650;
+}
+main { max-width: 980px; margin: 0 auto; padding: 28px 18px 80px; }
+.hero {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 18px;
+  padding: 28px 26px; box-shadow: var(--shadow); margin-bottom: 28px;
+}
+.hero h2 { margin: 0 0 10px; font-size: 34px; line-height: 1.15; }
+.hero p { margin: 0 0 10px; color: var(--muted); }
+.stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.stats span {
+  font: 650 14px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--accent-soft); color: var(--accent);
+  padding: 8px 10px; border-radius: 999px;
+}
+.toc { display: grid; gap: 8px; margin: 18px 0 0; }
+.toc a {
+  display: block; text-decoration: none; color: var(--ink);
+  background: #faf6ee; border: 1px solid var(--line); border-radius: 12px;
+  padding: 12px 14px;
+}
+.section { margin: 42px 0; }
+.section, .card, .quiz, .q, .hero, .unit { scroll-margin-top: 92px; }
+.section h2 {
+  margin: 0 0 8px; font-size: 30px; line-height: 1.2;
+  padding-bottom: 8px; border-bottom: 2px solid var(--ink);
+}
+.unit { margin: 28px 0 8px; }
+.unit h3 {
+  margin: 0 0 12px; font-size: 22px; line-height: 1.25;
+  color: var(--accent);
+}
+.lead { color: var(--muted); margin: 0 0 18px; }
+.card {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 16px;
+  padding: 20px 20px 16px; margin: 0 0 16px; box-shadow: var(--shadow);
+}
+.num {
+  font: 700 13px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--accent); letter-spacing: .04em; text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.sentence { font-size: 22px; line-height: 1.5; }
+.sentence mark, .q mark {
+  background: var(--mark); color: inherit; padding: 0 .15em; border-radius: 4px;
+}
+.sentence ul, .extra ul, .q ul { margin: 8px 0 0; padding-left: 1.2em; }
+.extra { margin: 12px 0 0; color: var(--muted); font-size: 18px; }
+.extra img, .card img, .q img {
+  display: block; width: 100%; height: auto; margin-top: 14px;
+  background: #fff; border-radius: 10px; cursor: zoom-in;
+}
+.quiz {
+  background: #efe6d6; border: 1px solid var(--line); border-radius: 18px;
+  padding: 22px 18px; margin-top: 28px;
+}
+.quiz h3 { margin: 0 0 8px; font-size: 26px; }
+.quiz .meta {
+  font: 650 15px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--muted); margin-bottom: 16px;
+}
+.q {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 14px;
+  padding: 16px; margin: 0 0 14px;
+}
+.q p.prompt { margin: 0 0 12px; font-size: 21px; }
+.q p.prompt u { text-decoration-thickness: 2px; }
+.opt {
+  display: block; width: 100%; text-align: left; margin: 8px 0; padding: 14px 14px;
+  border-radius: 12px; border: 1px solid #cfc3b0; background: #fff;
+  color: inherit; cursor: pointer; font-size: 19px;
+}
+.opt.on { border-color: #8a3b12; background: var(--accent-soft); }
+.opt.good { border-color: var(--good); background: var(--good-bg); }
+.opt.bad { border-color: var(--bad); background: var(--bad-bg); }
+.why { margin: 10px 2px 0; color: var(--muted); font-size: 17px; }
+.quiz-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.quiz-actions button, .lightbox button {
+  height: 48px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--line);
+  background: var(--paper); color: var(--ink); font-weight: 700; cursor: pointer;
+}
+.score {
+  font: 700 18px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  margin: 8px 0 0;
+}
+.lightbox {
+  display: none; position: fixed; inset: 0; z-index: 50;
+  background: rgba(20, 16, 12, .88); padding: 24px;
+  align-items: center; justify-content: center;
+}
+.lightbox.on { display: flex; }
+.lightbox img { max-width: 100%; max-height: 88vh; border-radius: 8px; background: #fff; }
+.lightbox button { position: absolute; top: 16px; right: 16px; }
+@media (max-width: 720px) {
+  body { font-size: 18px; }
+  .hero h2, .section h2 { font-size: 26px; }
+  .sentence, .q p.prompt { font-size: 20px; }
+  .top h1 { display: none; }
+  .top select { max-width: none; flex: 1; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <h1>High-yield biochem</h1>
+    <select id="jump" aria-label="Jump to section"></select>
+    <a class="btn" href="../">Cards</a>
+    <a class="btn" href="#final-quiz">Final quiz</a>
+  </div>
+</header>
+<main id="app"><p>Loading the notes…</p></main>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+  <button type="button" id="close-lightbox">Close</button>
+  <img alt="">
+</div>
+<script src="data.js?v=2a3d7066"></script>
+<script>
+(function () {
+  var data = window.BIOCHEM;
+  var app = document.getElementById("app");
+  var jump = document.getElementById("jump");
+  var lightbox = document.getElementById("lightbox");
+  var lightboxImg = lightbox.querySelector("img");
+  var imgPrefix = "../m/";
+
+  function el(tag, cls, html) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (html != null) n.innerHTML = html;
+    return n;
+  }
+
+  function imgTag(src, alt) {
+    if (!src) return "";
+    return '<img src="' + imgPrefix + src + '" alt="' + (alt || "") + '" loading="lazy">';
+  }
+
+  function renderQuiz(id, title, items) {
+    var box = el("section", "quiz");
+    box.id = id;
+    box.appendChild(el("h3", "", title));
+    box.appendChild(el("div", "meta", items.length + " questions. Choose an answer for each item, then check the quiz."));
+    items.forEach(function (item, i) {
+      var q = el("div", "q");
+      q.dataset.answer = String(item.answer);
+      q.appendChild(el("p", "prompt", (i + 1) + ". " + item.q));
+      item.choices.forEach(function (choice, ci) {
+        var b = el("button", "opt");
+        b.type = "button";
+        b.dataset.i = String(ci);
+        b.textContent = String.fromCharCode(65 + ci) + ". " + choice;
+        q.appendChild(b);
+      });
+      box.appendChild(q);
+    });
+    var actions = el("div", "quiz-actions");
+    var check = el("button", "", "Check this quiz");
+    check.type = "button";
+    var reset = el("button", "", "Clear answers");
+    reset.type = "button";
+    var score = el("div", "score");
+    actions.appendChild(check);
+    actions.appendChild(reset);
+    box.appendChild(actions);
+    box.appendChild(score);
+
+    box.addEventListener("click", function (e) {
+      var btn = e.target.closest("button.opt");
+      if (!btn || box.classList.contains("checked")) return;
+      var q = btn.closest(".q");
+      q.querySelectorAll(".opt").forEach(function (o) { o.classList.remove("on"); });
+      btn.classList.add("on");
+    });
+    check.addEventListener("click", function () {
+      var right = 0, answered = 0;
+      box.querySelectorAll(".q").forEach(function (q, qi) {
+        var chosen = q.querySelector(".opt.on");
+        var ans = Number(q.dataset.answer);
+        q.querySelectorAll(".opt").forEach(function (o) {
+          o.classList.remove("good", "bad");
+          if (Number(o.dataset.i) === ans) o.classList.add("good");
+        });
+        if (chosen) {
+          answered += 1;
+          if (Number(chosen.dataset.i) === ans) right += 1;
+          else chosen.classList.add("bad");
+        }
+        var old = q.querySelector(".why");
+        if (old) old.remove();
+        if (items[qi].why) q.appendChild(el("div", "why", items[qi].why));
+      });
+      box.classList.add("checked");
+      score.textContent = "Score: " + right + " / " + items.length + (answered < items.length ? " (" + (items.length - answered) + " unanswered)" : "");
+    });
+    reset.addEventListener("click", function () {
+      box.classList.remove("checked");
+      score.textContent = "";
+      box.querySelectorAll(".q").forEach(function (q) {
+        q.querySelectorAll(".opt").forEach(function (o) { o.classList.remove("on", "good", "bad"); });
+        var why = q.querySelector(".why");
+        if (why) why.remove();
+      });
+    });
+    return box;
+  }
+
+  function render() {
+    var counts = data.counts;
+    var html = "";
+    html += '<section class="hero">';
+    html += "<h2>High-yield biochemistry</h2>";
+    html += "<p>Each fact is followed by the reason behind it. Start with section 1, because its rules explain the rest.</p>";
+    html += '<div class="stats">';
+    html += "<span>" + counts.sentences + " facts</span>";
+    html += "<span>" + counts.pictures + " pictures</span>";
+    html += "<span>" + counts.sectionQuestions + " section-quiz questions</span>";
+    html += "<span>" + counts.finalQuestions + "-question final quiz</span>";
+    html += "</div><div class='toc'>";
+    data.sections.forEach(function (sec) {
+      html += '<a href="#' + sec.id + '">' + sec.name + " · " + sec.sentences.length + " facts · " + sec.quiz.length + " quiz questions</a>";
+    });
+    html += '<a href="#final-quiz">Final mixed quiz · ' + data.finalQuiz.length + " questions</a>";
+    html += "</div></section>";
+    app.innerHTML = html;
+
+    jump.innerHTML = '<option value="">Jump to section</option>';
+    data.sections.forEach(function (sec) {
+      var opt = document.createElement("option");
+      opt.value = sec.id;
+      opt.textContent = sec.name;
+      jump.appendChild(opt);
+    });
+    var fin = document.createElement("option");
+    fin.value = "final-quiz";
+    fin.textContent = "Final quiz";
+    jump.appendChild(fin);
+
+    var n = 0;
+    data.sections.forEach(function (sec) {
+      var section = el("section", "section");
+      section.id = sec.id;
+      section.appendChild(el("h2", "", sec.name));
+      section.appendChild(el("p", "lead", sec.sentences.length + " facts. Highlighted words are the answers on the cards."));
+      var currentUnit = null;
+      var unitBox = null;
+      sec.sentences.forEach(function (s) {
+        if (s.unit !== currentUnit) {
+          currentUnit = s.unit;
+          unitBox = el("div", "unit");
+          unitBox.appendChild(el("h3", "", currentUnit));
+          section.appendChild(unitBox);
+        }
+        n += 1;
+        var card = el("article", "card");
+        card.appendChild(el("div", "num", String(n)));
+        card.appendChild(el("div", "sentence", s.html));
+        if (s.extra) card.appendChild(el("div", "extra", s.extra));
+        (s.imgs || []).forEach(function (src) {
+          card.insertAdjacentHTML("beforeend", imgTag(src, ""));
+        });
+        unitBox.appendChild(card);
+      });
+      section.appendChild(renderQuiz(sec.id + "-quiz", "Quiz: " + sec.name, sec.quiz));
+      app.appendChild(section);
+    });
+
+    var finalWrap = el("section", "section");
+    finalWrap.id = "final-quiz";
+    finalWrap.appendChild(el("h2", "", "Final mixed quiz"));
+    finalWrap.appendChild(el("p", "lead", "Questions that mix ideas from different sections."));
+    finalWrap.appendChild(renderQuiz("final-quiz-box", "Final quiz", data.finalQuiz));
+    app.appendChild(finalWrap);
+  }
+
+  jump.addEventListener("change", function () {
+    if (!jump.value) return;
+    var target = document.getElementById(jump.value);
+    if (target) target.scrollIntoView({ block: "start" });
+  });
+
+  document.addEventListener("click", function (e) {
+    var img = e.target.closest("img");
+    if (!img || img.closest(".lightbox")) return;
+    lightboxImg.src = img.src;
+    lightboxImg.alt = img.alt || "";
+    lightbox.classList.add("on");
+  });
+  function closeLightbox() { lightbox.classList.remove("on"); lightboxImg.src = ""; }
+  document.getElementById("close-lightbox").addEventListener("click", closeLightbox);
+  lightbox.addEventListener("click", function (e) { if (e.target === lightbox) closeLightbox(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeLightbox(); });
+
+  if (!data) {
+    app.innerHTML = "<p>Could not load the notes data.</p>";
+    return;
+  }
+  render();
+})();
+</script>
+</body>
+</html>
