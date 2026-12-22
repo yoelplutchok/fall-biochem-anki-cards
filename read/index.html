@@ -114,7 +114,9 @@ main { max-width: 980px; margin: 0 auto; padding: 28px 18px 80px; }
   background: #efe6d6; border: 1px solid var(--line); border-radius: 18px;
   padding: 22px 18px; margin-top: 28px;
 }
-.quiz h3 { margin: 0 0 8px; font-size: 26px; }
+.quiz summary { cursor: pointer; font: 700 21px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.quiz[open] summary { margin-bottom: 14px; }
+.quiz .qn { font-weight: 500; font-size: 16px; color: var(--muted); margin-left: 6px; }
 .quiz .meta {
   font: 650 15px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: var(--muted); margin-bottom: 16px;
@@ -166,7 +168,6 @@ main { max-width: 980px; margin: 0 auto; padding: 28px 18px 80px; }
     <h1>High-yield biochem</h1>
     <select id="jump" aria-label="Jump to section"></select>
     <a class="btn" href="../">Cards</a>
-    <a class="btn" href="#final-quiz">Final quiz</a>
   </div>
 </header>
 <main id="app"><p>Loading the notes…</p></main>
@@ -174,7 +175,7 @@ main { max-width: 980px; margin: 0 auto; padding: 28px 18px 80px; }
   <button type="button" id="close-lightbox">Close</button>
   <img alt="">
 </div>
-<script src="data.js?v=2a3d7066"></script>
+<script src="data.js?v=d6a1b1b1"></script>
 <script>
 (function () {
   var data = window.BIOCHEM;
@@ -197,10 +198,10 @@ main { max-width: 980px; margin: 0 auto; padding: 28px 18px 80px; }
   }
 
   function renderQuiz(id, title, items) {
-    var box = el("section", "quiz");
+    var box = el("details", "quiz");
     box.id = id;
-    box.appendChild(el("h3", "", title));
-    box.appendChild(el("div", "meta", items.length + " questions. Choose an answer for each item, then check the quiz."));
+    box.appendChild(el("summary", "", title + ' <span class="qn">' + items.length + " questions</span>"));
+    box.appendChild(el("div", "meta", "Choose an answer for each question, then check the quiz."));
     items.forEach(function (item, i) {
       var q = el("div", "q");
       q.dataset.answer = String(item.answer);
@@ -275,12 +276,10 @@ main { max-width: 980px; margin: 0 auto; padding: 28px 18px 80px; }
     html += "<span>" + counts.sentences + " facts</span>";
     html += "<span>" + counts.pictures + " pictures</span>";
     html += "<span>" + counts.sectionQuestions + " section-quiz questions</span>";
-    html += "<span>" + counts.finalQuestions + "-question final quiz</span>";
     html += "</div><div class='toc'>";
     data.sections.forEach(function (sec) {
       html += '<a href="#' + sec.id + '">' + sec.name + " · " + sec.sentences.length + " facts · " + sec.quiz.length + " quiz questions</a>";
     });
-    html += '<a href="#final-quiz">Final mixed quiz · ' + data.finalQuiz.length + " questions</a>";
     html += "</div></section>";
     app.innerHTML = html;
 
@@ -291,11 +290,6 @@ main { max-width: 980px; margin: 0 auto; padding: 28px 18px 80px; }
       opt.textContent = sec.name;
       jump.appendChild(opt);
     });
-    var fin = document.createElement("option");
-    fin.value = "final-quiz";
-    fin.textContent = "Final quiz";
-    jump.appendChild(fin);
-
     var n = 0;
     data.sections.forEach(function (sec) {
       var section = el("section", "section");
@@ -321,16 +315,10 @@ main { max-width: 980px; margin: 0 auto; padding: 28px 18px 80px; }
         });
         unitBox.appendChild(card);
       });
-      section.appendChild(renderQuiz(sec.id + "-quiz", "Quiz: " + sec.name, sec.quiz));
+      section.appendChild(renderQuiz(sec.id + "-quiz", "Quiz", sec.quiz));
       app.appendChild(section);
     });
 
-    var finalWrap = el("section", "section");
-    finalWrap.id = "final-quiz";
-    finalWrap.appendChild(el("h2", "", "Final mixed quiz"));
-    finalWrap.appendChild(el("p", "lead", "Questions that mix ideas from different sections."));
-    finalWrap.appendChild(renderQuiz("final-quiz-box", "Final quiz", data.finalQuiz));
-    app.appendChild(finalWrap);
   }
 
   jump.addEventListener("change", function () {
